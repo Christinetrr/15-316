@@ -32,19 +32,22 @@ router.post('/', (req, res) => {
   res.status(201).json(user);
 });
 
-// Get user by ID
-router.get('/:id', (req, res) => {
-  const user = users.find(u => u.id === req.params.id);
+// Get user by email (using query parameter to avoid URL encoding issues)
+router.get('/email', (req, res) => {
+  const email = req.query.email as string;
+  if (!email) {
+    return res.status(400).json({ error: 'email query parameter is required' });
+  }
+  const user = users.find(u => u.email === email);
   if (!user) {
     return res.status(404).json({ error: 'User not found' });
   }
   res.json(user);
 });
 
-// Get user by email
-router.get('/email/:email', (req, res) => {
-  const email = decodeURIComponent(req.params.email);
-  const user = users.find(u => u.email === email);
+// Get user by ID (must come after more specific routes)
+router.get('/:id', (req, res) => {
+  const user = users.find(u => u.id === req.params.id);
   if (!user) {
     return res.status(404).json({ error: 'User not found' });
   }

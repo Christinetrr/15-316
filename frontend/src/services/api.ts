@@ -23,8 +23,11 @@ export interface Problem {
   description: string;
   difficulty: 'easy' | 'medium' | 'hard';
   starterCode: string;
-  testCases: Array<{ input: string; expectedOutput: string }>;
+  testCases: Array<{ input: string; expectedOutput: string; inputValue?: any; expectedValue?: any }>;
   hints?: string[];
+  examples?: Array<{ input: string; output: string; explanation?: string }>;
+  constraints?: string[];
+  tags?: string[];
 }
 
 export interface PracticeSession {
@@ -69,7 +72,12 @@ export const usersApi = {
   create: (username: string, email: string) =>
     api.post<User>('/users', { username, email }),
   getById: (id: string) => api.get<User>(`/users/${id}`),
-  getByEmail: (email: string) => api.get<User>(`/users/email/${encodeURIComponent(email)}`),
+  getByEmail: (email: string) => api.get<User>(`/users/email?email=${encodeURIComponent(email)}`),
+};
+
+export const executeApi = {
+  runTests: (code: string, testCases: any[]) =>
+    api.post('/execute', { code, testCases }),
 };
 
 export default api;

@@ -13,11 +13,22 @@ export interface Problem {
   starterCode: string;
   testCases: TestCase[];
   hints?: string[];
+  examples?: Example[];
+  constraints?: string[];
+  tags?: string[];
 }
 
 export interface TestCase {
   input: string;
   expectedOutput: string;
+  inputValue?: any;
+  expectedValue?: any;
+}
+
+export interface Example {
+  input: string;
+  output: string;
+  explanation?: string;
 }
 
 export interface PracticeSession {
