@@ -21,14 +21,33 @@ export default function ProblemList() {
 
   const loadProblems = async () => {
     try {
+      console.log('Fetching problems from API...');
       const response = await problemsApi.getAll();
+      console.log('API Response:', response);
       console.log('Loaded problems:', response.data);
-      setProblems(response.data);
-      setFilteredProblems(response.data); // Initialize filtered problems
-    } catch (error) {
+      
+      if (response.data && Array.isArray(response.data)) {
+        setProblems(response.data);
+        setFilteredProblems(response.data); // Initialize filtered problems
+      } else {
+        throw new Error('Invalid response format');
+      }
+    } catch (error: any) {
       console.error('Error loading problems:', error);
-      // Show error to user
-      alert('Failed to load problems. Make sure the backend server is running on port 5000.');
+      console.error('Error details:', {
+        message: error.message,
+        response: error.response,
+        code: error.code,
+      });
+      
+      // Show detailed error to user
+      const errorMessage = error.response 
+        ? `Server error: ${error.response.status} - ${error.response.statusText}`
+        : error.code === 'ECONNREFUSED' || error.message?.includes('Network')
+        ? 'Cannot connect to backend server. Make sure it\'s running on port 5001.'
+        : `Failed to load problems: ${error.message}`;
+      
+      alert(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -83,7 +102,7 @@ export default function ProblemList() {
           <h2>⚠️ No Problems Found</h2>
           <p>Unable to load problems. Please check:</p>
           <ul>
-            <li>Backend server is running on port 5000</li>
+            <li>Backend server is running on port 5001</li>
             <li>API endpoint is accessible</li>
             <li>Check browser console for errors</li>
           </ul>

@@ -44,7 +44,7 @@ export default function Login() {
     } catch (err: any) {
       console.error('Login error:', err);
       if (err.code === 'ECONNREFUSED' || err.message?.includes('Network Error')) {
-        setError('Cannot connect to server. Make sure the backend is running on port 5000.');
+        setError('Cannot connect to server. Make sure the backend is running on port 5001.');
       } else if (err.response?.data?.error) {
         setError(err.response.data.error);
       } else if (err.response?.status === 409) {
